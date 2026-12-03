@@ -3,6 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TD8P45EQM2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TD8P45EQM2');
+</script>
+<script>
+  // Count visits through to the stores: one event per store, so GA4 needs
+  // no custom dimension (Reports > Engagement > Events).
+  (function () {
+    function storeClick(e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var name = /(^|\.)apps\.apple\.com$/.test(a.hostname) ? 'mac_app_store_click'
+               : /(^|\.)apps\.microsoft\.com$/.test(a.hostname) ? 'microsoft_store_click' : null;
+      if (name) gtag('event', name, { link_url: a.href, transport_type: 'beacon' });
+    }
+    document.addEventListener('click', storeClick);
+    document.addEventListener('auxclick', storeClick);
+  })();
+</script>
 <title>CardiacStudy: DICOM Viewer — Cath, Echo, CT &amp; MR Player for Mac and Windows</title>
 <meta name="description" content="CardiacStudy: DICOM Viewer is a DICOM viewer for Mac and Windows for cath, echo, cardiac CT/MR and ECG studies: cines at their acquired frame rate, reports and ECG alongside, measurements and Quiz Mode for teaching. Offline, one purchase on the Mac App Store or the Microsoft Store.">
 <link rel="stylesheet" href="/site.css">
@@ -23,13 +47,13 @@
   </div>
 
   <div class="badges">
-    <a class="store-badge" href="https://apps.apple.com/app/id6824492948">
+    <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6824492948?pt=129074948&amp;ct=williamshillsoftware&amp;mt=8">
       <picture>
         <source srcset="/badges/mac-app-store-white.svg" media="(prefers-color-scheme: dark)">
         <img src="/badges/mac-app-store-black.svg" alt="Download on the Mac App Store" width="156" height="40">
       </picture>
     </a>
-    <a class="store-badge" href="https://apps.microsoft.com/detail/9NCS1WJT41L2">
+    <a class="store-badge" href="https://apps.microsoft.com/detail/9NCS1WJT41L2?cid=williamshillsoftware">
       <picture>
         <source srcset="/badges/microsoft-store-light.svg" media="(prefers-color-scheme: dark)">
         <img src="/badges/microsoft-store-dark.svg" alt="Get it from Microsoft" width="147" height="40">
@@ -222,8 +246,8 @@
   <table class="versions">
     <thead><tr><th>Store</th><th>Latest version</th><th>Requires</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://apps.apple.com/app/id6824492948">Mac App Store</a></td><td><span id="mac-version-2">1.2.0</span></td><td>macOS 15 or later, Apple silicon or Intel</td></tr>
-      <tr><td><a href="https://apps.microsoft.com/detail/9NCS1WJT41L2">Microsoft Store</a></td><td>1.2.2</td><td>Windows 10 (1809 or later) or Windows 11, 64-bit (x64)</td></tr>
+      <tr><td><a href="https://apps.apple.com/app/apple-store/id6824492948?pt=129074948&amp;ct=williamshillsoftware&amp;mt=8">Mac App Store</a></td><td><span id="mac-version-2">1.2.0</span></td><td>macOS 15 or later, Apple silicon or Intel</td></tr>
+      <tr><td><a href="https://apps.microsoft.com/detail/9NCS1WJT41L2?cid=williamshillsoftware">Microsoft Store</a></td><td>1.2.2</td><td>Windows 10 (1809 or later) or Windows 11, 64-bit (x64)</td></tr>
     </tbody>
   </table>
 
