@@ -3,6 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TD8P45EQM2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-TD8P45EQM2');
+</script>
+<script>
+  // Count visits through to the stores: one event per store, so GA4 needs
+  // no custom dimension (Reports > Engagement > Events).
+  (function () {
+    function storeClick(e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var name = /(^|\.)apps\.apple\.com$/.test(a.hostname) ? 'mac_app_store_click'
+               : /(^|\.)apps\.microsoft\.com$/.test(a.hostname) ? 'microsoft_store_click' : null;
+      if (name) gtag('event', name, { link_url: a.href, transport_type: 'beacon' });
+    }
+    document.addEventListener('click', storeClick);
+    document.addEventListener('auxclick', storeClick);
+  })();
+</script>
 <title>CardiacStudy Privacy</title>
 <meta name="description" content="CardiacStudy: DICOM Viewer for Mac and CardiacStudy Player for Windows collect no data. Everything the app does happens on your computer.">
 <link rel="stylesheet" href="/site.css">
@@ -15,7 +39,7 @@
 </header>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="updated">CardiacStudy: DICOM Viewer (Mac) and CardiacStudy Player (Windows) · Last updated 20 November 2026 (no free trial on Windows; the policy is otherwise unchanged)</p>
+  <p class="updated">CardiacStudy: DICOM Viewer (Mac) and CardiacStudy Player (Windows) · Last updated 2 December 2026 (a note on the website's analytics; nothing about the app has changed)</p>
 
   <p>This policy covers CardiacStudy: DICOM Viewer on the Mac App Store and CardiacStudy Player on the Microsoft Store. Neither app collects, stores or shares any information about you or the studies you open. Everything the app does happens on your computer.</p>
 
@@ -33,6 +57,9 @@
     <li>Quiz Mode templates you create or edit.</li>
   </ul>
   <p>These stay on your computer. Deleting the app removes them.</p>
+
+  <h2>This website</h2>
+  <p>This policy is about the app. The website williamshillsoftware.com, unlike the app, uses Google Analytics to count visits, the pages viewed and clicks through to the Mac App Store and the Microsoft Store. Google Analytics sets cookies and receives your IP address and browser details, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. To opt out, block cookies for this site or use Google's <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>.</p>
 
   <h2>Contacting the developer</h2>
   <p>If you email the developer, your message is used only to reply to you. Questions about this policy: <a href="mailto:support@williamshillsoftware.com">support@williamshillsoftware.com</a>.</p>
