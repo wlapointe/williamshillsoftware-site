@@ -356,16 +356,34 @@
 </script>
 <script>
 // The Mac App Store's current version, from Apple's public lookup (JSONP,
-// as it sends no CORS header). On any failure the version written above stays.
+// as it sends no CORS header). Apple lets browsers cache the reply for a
+// day, so the request carries a cache-buster, and an older version than the
+// one written above is ignored. On any failure the version above stays.
+function versionParts(v) {
+  return String(v).split('.').map(function (n) { return parseInt(n, 10) || 0; });
+}
+function isNewer(a, b) {
+  var x = versionParts(a), y = versionParts(b);
+  for (var i = 0; i < Math.max(x.length, y.length); i++) {
+    var d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d > 0;
+  }
+  return false;
+}
 function macVersion(r) {
   var v = r && r.results && r.results[0] && r.results[0].version;
   if (!v) return;
   ['mac-version', 'mac-version-2'].forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) el.textContent = v;
+    if (el && isNewer(v, el.textContent)) el.textContent = v;
   });
 }
+(function () {
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://itunes.apple.com/lookup?id=6824492948&callback=macVersion&t=' + Date.now();
+  document.body.appendChild(s);
+})();
 </script>
-<script async src="https://itunes.apple.com/lookup?id=6824492948&amp;callback=macVersion"></script>
 </body>
 </html>
