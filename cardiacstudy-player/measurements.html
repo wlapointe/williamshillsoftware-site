@@ -40,7 +40,7 @@
 <main>
   <h1>Measurements by modality</h1>
   <p class="lede">Every item on the app's <strong>Measure</strong> menu, by the kind of run it works on. An item is greyed out when the run on screen can't use it.</p>
-  <p>Every result is labelled "Educational use only". Keys are given for the Mac; on Windows, ⌥ (Option) is Alt, Return is Enter, and ⌥Tab is Ctrl+Tab. The Cardiology Training Guide (<a href="/cardiacstudy-player/CardiacStudyPlayer-Cardiology-Training-Guide.pdf?v=2026-12-02">Mac, Dec 2, 2026</a>; <a href="/cardiacstudy-player/windows/CardiacStudyPlayer-Cardiology-Training-Guide.pdf?v=2026-11-19-1.2.2">Windows, Nov 19, 2026</a>) explains each one step by step.</p>
+  <p>Every result is labelled "Educational use only". Keys are given for the Mac; on Windows, ⌥ (Option) is Alt, Return is Enter, and ⌥Tab is Ctrl+Tab. The Cardiology Training Guide (<a href="/cardiacstudy-player/CardiacStudyPlayer-Cardiology-Training-Guide.pdf?v=2026-12-02">Mac, Dec 2, 2026</a>; <a href="/cardiacstudy-player/windows/CardiacStudyPlayer-Cardiology-Training-Guide.pdf?v=2026-12-02-1.3.0">Windows, Dec 2, 2026</a>) explains each one step by step.</p>
 
   <h2 id="angiography">Angiography (XA, RF)</h2>
 
@@ -86,10 +86,11 @@
   <table class="meas">
     <thead><tr><th>Menu item</th><th>Available when</th><th>How it's used</th></tr></thead>
     <tbody>
-      <tr><td>Measure ▸ Caliper Tool</td><td>Any image run (not reports, ECG or other paged runs)</td><td>Click two points for a distance, scaled by the ultrasound region, pixel spacing, the angiogram's geometry or your catheter calibration. On CT and MR it is the only measurement.</td></tr>
+      <tr><td>Measure ▸ Caliper Tool</td><td>Any image run (not reports, ECG or other paged runs)</td><td>Click two points for a distance, scaled by the ultrasound region, pixel spacing, the angiogram's geometry or your catheter calibration. A reading only: it isn't saved and isn't in the Measurement Summary.</td></tr>
+      <tr><td>Measure ▸ Distance</td><td>Any image run</td><td>Click one end, then the other (or drag). The length in mm, from the same scale as the caliper; on ultrasound both ends must be in one 2D region. Saved on its frame or slice, editable like the other measurements, and listed in the Measurement Summary on its own row, never averaged.</td></tr>
       <tr><td>Measure ▸ Finish Measurement</td><td>A trace is in progress</td><td>Ends a multi-point trace (LV, area, VTI); the same as Return.</td></tr>
       <tr><td>Measure ▸ Snap to Edges</td><td>Angiograms and Doppler strips (not plain 2D echo)</td><td>When on, points snap to vessel or catheter edges and to the Doppler envelope. Hold ⌥ to place a point exactly.</td></tr>
-      <tr><td>Measure ▸ Measurement Summary…</td><td>A study is open</td><td>Every measurement in the study and where it was made, the mean of repeated ones (never of stenoses), and results that combine images: biplane LA volume and Simpson's EF, stroke volume, cardiac output, AVA and E/e′. Copy it as a table or export CSV, with no patient details.</td></tr>
+      <tr><td>Measure ▸ Measurement Summary…</td><td>A study is open</td><td>Every measurement in the study and where it was made, the mean of repeated ones (never of stenoses), and results that combine images: biplane LA volume and Simpson's EF, stroke volume, cardiac output, AVA and E/e′. Go takes you to a picked measurement and Delete removes it. Copy it as a table or export CSV, with no patient details.</td></tr>
     </tbody>
   </table>
 
@@ -97,6 +98,6 @@
     <p><strong>Not for clinical use.</strong> These are teaching measurements. CardiacStudy: DICOM Viewer is not a certified medical device and must not be used for diagnosis or clinical decisions.</p>
   </div>
 </main>
-<footer>© 2026 Wil Lapointe · <a href="/cardiacstudy-player/privacy.html">Privacy policy</a></footer>
+<footer>© 2026 Williams Hill Software LLC · <a href="/cardiacstudy-player/privacy.html">Privacy policy</a></footer>
 </body>
 </html>
