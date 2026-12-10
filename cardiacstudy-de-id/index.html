@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W55339B94D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W55339B94D');
+</script>
+<script>
+  // Count visits through to the stores: one event per store, so GA4 needs
+  // no custom dimension (Reports > Engagement > Events).
+  (function () {
+    function storeClick(e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var name = /(^|\.)apps\.apple\.com$/.test(a.hostname) ? 'mac_app_store_click'
+               : /(^|\.)apps\.microsoft\.com$/.test(a.hostname) ? 'microsoft_store_click' : null;
+      if (name) gtag('event', name, { link_url: a.href, transport_type: 'beacon' });
+    }
+    document.addEventListener('click', storeClick);
+    document.addEventListener('auxclick', storeClick);
+  })();
+</script>
+<title>CardiacStudy: DICOM De-ID — Anonymize &amp; Redact Patient CDs on a Mac</title>
+<meta name="description" content="CardiacStudy: DICOM De-ID makes a de-identified copy of a DICOM study from a patient CD, folder or file, for teaching, conferences and research: new patient details, burned-in text covered, names rewritten in PDF and SR reports. Offline, on your Mac.">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/cardiacstudy-de-id/icon.png">
+</head>
+<body class="wide">
+<header class="site">
+  <a class="brand" href="/">Williams Hill Software LLC</a>
+  <nav><a href="#features">Features</a><a href="#support">Support</a><a href="/cardiacstudy-de-id/privacy.html">Privacy</a></nav>
+</header>
+<main>
+  <div class="app-head">
+    <img src="/cardiacstudy-de-id/icon.png" alt="CardiacStudy: DICOM De-ID icon">
+    <div>
+      <h1>CardiacStudy: DICOM De-ID</h1>
+      <p>Anonymize &amp; Redact Patient CDs on a Mac</p>
+    </div>
+  </div>
+
+  <p class="latest">Coming soon to the Mac App Store · US$14.99, one purchase</p>
+
+  <p class="lede">Share a case without sharing the patient. Make a de-identified copy of a DICOM study, from a patient CD, a folder or a single file, for teaching, conferences and research. The original is never changed.</p>
+
+  <h2 id="features">Features</h2>
+  <div class="tabs" role="tablist" aria-label="Features" hidden>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="f-details" id="t-details">Patient details</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-result" id="t-result">The copy</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-report" id="t-report">Reports</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-text" id="t-text">Burned-in text</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-export" id="t-export">Export log</button>
+  </div>
+
+  <section class="page" id="f-details" role="tabpanel" aria-labelledby="t-details">
+    <img src="/cardiacstudy-de-id/media/angiography.jpg" width="1440" height="900" loading="lazy"
+         alt="CardiacStudy De-ID with new patient details typed in and a box drawn over the patient name burned into an angiogram">
+    <div>
+      <h3>Change the patient details</h3>
+      <ul>
+        <li>Type a new name, ID, birth date and sex once; every file and the DICOMDIR get them</li>
+        <li>Blank referring, performing and reading physicians, operators, the institution and the station</li>
+        <li>Blank accession, study and order numbers, and move the other dates to the export date</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-result" role="tabpanel" aria-labelledby="t-result">
+    <img src="/cardiacstudy-de-id/media/result.jpg" width="1440" height="900" loading="lazy"
+         alt="The exported copy of the angiogram, its burned-in text covered and the new name and ID in its attributes">
+    <div>
+      <h3>See everything before it is written</h3>
+      <ul>
+        <li>Every attribute of every file in one table, with the value the export will write</li>
+        <li>Filter by file name, tag, keyword, value representation or SOP class; edit, blank or remove any attribute</li>
+        <li>Every change is an action in a list you can reorder, undo, save and reuse</li>
+        <li>A check before export: no change may leave a file, the DICOMDIR or the study invalid</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-report" role="tabpanel" aria-labelledby="t-report">
+    <img src="/cardiacstudy-de-id/media/report.jpg" width="1440" height="900" loading="lazy"
+         alt="An exported PDF report with the patient's name, ID and dates rewritten in the report's own font">
+    <div>
+      <h3>Clean the reports</h3>
+      <ul>
+        <li>PDF reports: names, IDs and dates replaced in the report's own font, size and colour; other identifying text covered</li>
+        <li>Scanned PDF pages read with on-device text recognition, and identifying text blacked out</li>
+        <li>Structured reports (SR): names in the report's content and the signing physician replaced or blanked, identifiers removed from its narrative text</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-text" role="tabpanel" aria-labelledby="t-text">
+    <img src="/cardiacstudy-de-id/media/echo.jpg" width="1440" height="900" loading="lazy"
+         alt="An echo clip with boxes drawn over its header and exam date">
+    <div>
+      <h3>Cover burned-in text</h3>
+      <ul>
+        <li>Drag a box over names and numbers burned into an image</li>
+        <li>Choose its reach: this image, every frame of the run, or every image in the study</li>
+        <li>Covered frames keep their original compression where the app can write it, and the export log says when it can't</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-export" role="tabpanel" aria-labelledby="t-export">
+    <img src="/cardiacstudy-de-id/media/export-log.jpg" width="1440" height="900" loading="lazy"
+         alt="The export log listing everything that was changed in the copy">
+    <div>
+      <h3>Export a study that still opens</h3>
+      <ul>
+        <li>The folder structure is kept, image runs are renamed by series, and the DICOMDIR is rebuilt to match</li>
+        <li>Leave out any file you don't want to share</li>
+        <li>A log of everything that was changed, to keep with the copy</li>
+      </ul>
+    </div>
+  </section>
+
+  <p>The pictures show a made-up study: no real patient's data appears on this page.</p>
+
+  <div class="facts">
+    <div><strong>Any study</strong><p>Patient CDs, DICOMDIR folders or loose DICOM files: angiography, echo, CT, MR and the rest, with their PDF and SR reports.</p></div>
+    <div><strong>Private by design</strong><p>Works offline with no account. The app makes no network connections, and nothing leaves your Mac.</p></div>
+    <div><strong>One purchase</strong><p>Paid once on the Mac App Store, with free updates. No subscription and no in-app purchases.</p></div>
+  </div>
+
+  <div class="notice">
+    <p><strong>Review before you share.</strong> CardiacStudy De-ID helps remove identifiers; it cannot promise that a copy is fully anonymized. Text burned into an image outside your boxes, and anything a report says about the patient in its own words, may remain. Look through the exported images and reports before you share them, and follow your institution's rules for sharing patient data.</p>
+  </div>
+
+  <h2 id="support">Support</h2>
+
+  <h3>Requirements</h3>
+  <ul>
+    <li>macOS 15 or later, on Apple silicon or Intel</li>
+    <li>No account and no internet connection needed</li>
+  </ul>
+  <p>Once installed, the app appears as <strong>CardiacStudy De-ID</strong> in your Applications folder and menu bar.</p>
+
+  <h3>Does it change my original disc or files?</h3>
+  <p>No. It reads the study you open and writes the de-identified copy to a new folder that you choose.</p>
+
+  <h3>Does it send my studies anywhere?</h3>
+  <p>No. The app makes no network connections, and nothing leaves your Mac. Text recognition on scanned report pages runs on your Mac too. See the <a href="/cardiacstudy-de-id/privacy.html">privacy policy</a>.</p>
+
+  <h3>The export was blocked</h3>
+  <p>Before writing anything, the app checks that the copy will still be valid DICOM. If a change would break a file, the DICOMDIR or the study, the export stops and lists the problems; the actions causing them are marked ⛔ in the action list. Fix or remove those actions, then export again.</p>
+
+  <h3>To view the copy</h3>
+  <p>Open the exported folder in any DICOM viewer, such as <a href="/cardiacstudy-player/">CardiacStudy: DICOM Viewer</a>, and check every image and report before sharing it.</p>
+
+  <h3>Something looks wrong</h3>
+  <p>Email us with the modality (for example XA, US or CT), the equipment vendor if you know it, what you expected and what you saw. <strong>Please never send patient images, discs or files that identify a patient</strong>, not even ones you have de-identified.</p>
+
+  <h3>Contact</h3>
+  <div class="contact">
+    <p>Questions, problems and suggestions: <a href="mailto:support@williamshillsoftware.com">support@williamshillsoftware.com</a></p>
+  </div>
+</main>
+<footer>© 2026 Williams Hill Software LLC · <a href="/cardiacstudy-de-id/privacy.html">Privacy policy</a></footer>
+<script>
+// Feature pages: one page at a time once JavaScript runs; without it every
+// page shows, stacked.
+(function () {
+  var tabs = document.querySelector('.tabs');
+  if (!tabs) return;
+  var buttons = tabs.querySelectorAll('.tab');
+  function show(btn) {
+    buttons.forEach(function (b) {
+      var on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.hidden = false;
+  show(buttons[0]);
+  tabs.addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab');
+    if (btn) show(btn);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,14 +1,18 @@
 # williamshillsoftware.com
 
-Static site for Williams Hill Software LLC (the app's store name is
-"CardiacStudy: DICOM Viewer"; installed, it is "CardiacStudy Player"), served by GitHub Pages (custom domain
+Static site for Williams Hill Software LLC, served by GitHub Pages (custom domain
 in `CNAME`; `.nojekyll` serves the files as-is).
+
+Apps: **CardiacStudy: DICOM Viewer** (installed as CardiacStudy Player) and
+**CardiacStudy: DICOM De-ID** (installed as CardiacStudy De-ID).
 
 | Page | URL | Used for |
 | --- | --- | --- |
 | `index.html` | https://williamshillsoftware.com/ | Developer home |
 | `cardiacstudy-player/index.html` | https://williamshillsoftware.com/cardiacstudy-player/ | App Store **Support URL** and **Marketing URL** |
 | `cardiacstudy-player/privacy.html` | https://williamshillsoftware.com/cardiacstudy-player/privacy.html | App Store **Privacy Policy URL** |
+| `cardiacstudy-de-id/index.html` | https://williamshillsoftware.com/cardiacstudy-de-id/ | De-ID **Support URL** and **Marketing URL** |
+| `cardiacstudy-de-id/privacy.html` | https://williamshillsoftware.com/cardiacstudy-de-id/privacy.html | De-ID **Privacy Policy URL** |
 
 These files are copies from the MacAngioViewSwift repo; re-copy them when the
 originals change:
@@ -22,6 +26,17 @@ originals change:
 | `cardiacstudy-player/media/preview-*.mp4` | `build/store-previews/*.mov` (the App Store previews), `avconvert --preset Preset960x540` |
 | `cardiacstudy-player/media/poster-*.jpg` | the preview's frame at 3 s |
 | `cardiacstudy-player/windows/*.pdf` | WinAngioViewSwift `docs/windows/*.pdf` |
+
+De-ID copies, from the studyscrub repo:
+
+| Site file | Source |
+| --- | --- |
+| `cardiacstudy-de-id/icon.png` | `Scrubber/App/app_icon_1024.png`, scaled to 256 px |
+| `cardiacstudy-de-id/media/*.jpg` (screenshots) | `dist/store-screenshots/*.png` (`Scrubber/App/store_screenshots.sh`, synthetic study), saved as JPEG (`sips -s format jpeg -s formatOptions 82`) |
+
+The De-ID page's feature text follows `docs/app-store-listing.md` in the
+studyscrub repo. Once the app is released, add its store badge (home page and
+product page) and replace "Coming soon" with the version.
 
 `badges/` holds the stores' unaltered badges: Apple's "Download on the Mac App
 Store" (toolbox.marketingtools.apple.com, black for light mode, white for
