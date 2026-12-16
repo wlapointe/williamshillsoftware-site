@@ -33,6 +33,7 @@ De-ID copies, from the studyscrub repo:
 | --- | --- |
 | `cardiacstudy-de-id/icon.png` | `Scrubber/App/app_icon_1024.png`, scaled to 256 px |
 | `cardiacstudy-de-id/media/*.jpg` (screenshots) | `dist/store-screenshots/*.png` (`Scrubber/App/store_screenshots.sh`, synthetic study), saved as JPEG (`sips -s format jpeg -s formatOptions 82`) |
+| `cardiacstudy-de-id/sample-study.zip` | `dist/CardiacStudy-DeID-sample-study.zip` (`Scrubber/Windows/tools/make_tester_sample.py`): the synthetic demo study (no patient data) with a README of the steps, for Microsoft Store certification testers. Linked from the submission's notes, not from the page |
 
 The De-ID page's feature text follows `docs/app-store-listing.md` in the
 studyscrub repo. Once the app is released, add its store badge (home page and
