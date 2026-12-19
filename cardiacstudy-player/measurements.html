@@ -28,7 +28,7 @@
   })();
 </script>
 <title>Measurements by Modality — CardiacStudy: DICOM Viewer</title>
-<meta name="description" content="Every measurement in CardiacStudy: DICOM Viewer, by modality: stenosis and LV EF on angiograms; 2D, LV volumes, Doppler and M-mode on echo; the caliper on every image; and the study's measurement summary.">
+<meta name="description" content="Every measurement in CardiacStudy: DICOM Viewer, by modality: stenosis and LV EF on angiograms; 2D, LV volumes, Doppler and M-mode on echo; ECG calipers; the caliper on every image; and the study's measurement summary.">
 <link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/cardiacstudy-player/icon.png">
 </head>
@@ -40,7 +40,7 @@
 <main>
   <h1>Measurements by modality</h1>
   <p class="lede">Every item on the app's <strong>Measure</strong> menu, by the kind of run it works on. An item is greyed out when the run on screen can't use it.</p>
-  <p>Every result is labelled "Educational use only". Keys are given for the Mac; on Windows, ⌥ (Option) is Alt, Return is Enter, and ⌥Tab is Ctrl+Tab. The Cardiology Training Guide (<a href="/cardiacstudy-player/CardiacStudyPlayer-Cardiology-Training-Guide.pdf?v=2026-12-02">Mac, Dec 2, 2026</a>; <a href="/cardiacstudy-player/windows/CardiacStudyPlayer-Cardiology-Training-Guide.pdf?v=2026-12-14-1.3.1">Windows, Dec 14, 2026</a>) explains each one step by step.</p>
+  <p>Every result is labelled "Educational use only". Keys are given for the Mac; on Windows, ⌥ (Option) is Alt, Return is Enter, and ⌥Tab is Ctrl+Tab. The Cardiology Training Guide (<a href="/cardiacstudy-player/CardiacStudyPlayer-Cardiology-Training-Guide.pdf?v=2026-12-14-1.3.1">Mac, Dec 14, 2026</a>; <a href="/cardiacstudy-player/windows/CardiacStudyPlayer-Cardiology-Training-Guide.pdf?v=2026-12-14-1.3.1">Windows, Dec 14, 2026</a>) explains each one step by step.</p>
 
   <h2 id="angiography">Angiography (XA, RF)</h2>
 
@@ -78,6 +78,18 @@
       <tr><td>Measure ▸ M-mode ▸ Left ventricle ▸ IVSd, LVIDd, LVPWd, LVIDs</td><td>The same</td><td>As in 2D Linear, on the M-mode trace.</td></tr>
       <tr><td>Measure ▸ M-mode ▸ Rhythm ▸ Heart rate</td><td>The same</td><td>Click two R waves (or the same point on two beats) one beat apart.</td></tr>
       <tr><td>Measure ▸ M-mode ▸ Other ▸ Distance and time</td><td>The same</td><td>Any two points: the distance and the time between them.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="ecg">ECG (waveform pages)</h2>
+
+  <table class="meas">
+    <thead><tr><th>Menu item</th><th>Available when</th><th>How it's used</th></tr></thead>
+    <tbody>
+      <tr><td>Measure ▸ ECG ▸ Rhythm ▸ RR interval</td><td>An ECG page is on screen</td><td>Click the R wave of one beat, then of the next. Gives RR in ms and the heart rate.</td></tr>
+      <tr><td>Measure ▸ ECG ▸ Intervals ▸ PR interval, QRS duration, QT interval, P duration</td><td>The same</td><td>Click the start, then the end (PR: P onset to QRS onset; QT: QRS onset to the end of the T wave). With a QT and an RR, the summary gives QTc (Bazett and Fridericia).</td></tr>
+      <tr><td>Measure ▸ ECG ▸ Amplitude ▸ Amplitude, ST deviation, Q wave, R wave, S wave</td><td>The same</td><td>Click the baseline, then the peak, trough or ST point. R and S in I and aVF give the QRS axis; S V1 with R V5 or V6 gives Sokolow-Lyon; R aVL with S V3 gives Cornell.</td></tr>
+      <tr><td>Measure ▸ ECG ▸ Other ▸ Time and amplitude</td><td>The same</td><td>Any two points: the time and the voltage between them.</td></tr>
     </tbody>
   </table>
 
