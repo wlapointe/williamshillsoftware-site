@@ -11,6 +11,7 @@ Apps: **CardiacStudy: DICOM Viewer** (installed as CardiacStudy Player) and
 | `index.html` | https://williamshillsoftware.com/ | Developer home |
 | `cardiacstudy-player/index.html` | https://williamshillsoftware.com/cardiacstudy-player/ | App Store **Support URL** and **Marketing URL** |
 | `cardiacstudy-player/privacy.html` | https://williamshillsoftware.com/cardiacstudy-player/privacy.html | App Store **Privacy Policy URL** |
+| `cardiacstudy-pro/index.html` | https://williamshillsoftware.com/cardiacstudy-pro/ | CardiacStudy PRO, coming soon: the landing page for PRO ads (AuntMinnie) |
 | `cardiacstudy-de-id/index.html` | https://williamshillsoftware.com/cardiacstudy-de-id/ | De-ID **Support URL** and **Marketing URL** |
 | `cardiacstudy-de-id/privacy.html` | https://williamshillsoftware.com/cardiacstudy-de-id/privacy.html | De-ID **Privacy Policy URL** |
 
@@ -58,3 +59,18 @@ product page's Documentation table: the date or version in the link text,
 and the same in the link's `?v=` (the guide's date, the conformance
 statement's document version). The query string shows the version in the URL
 and makes browsers fetch the new copy instead of a cached one.
+
+PRO page copies (`cardiacstudy-pro/`), from the MacAngioViewSwift repo's `pro/3d` branch:
+
+| Site file | Source |
+| --- | --- |
+| `cardiacstudy-pro/media/*.jpg` (screenshots) | `docs/store-media/pro/*.png` (tools/pro_store_media.sh), saved as JPEG (`sips -s format jpeg -s formatOptions 82`) |
+| `cardiacstudy-pro/media/preview-mpr.mp4` | `build/pro-store/previews/preview-2-mpr.mov`, `avconvert --preset Preset960x540` |
+| `cardiacstudy-pro/media/poster-mpr.jpg` | the preview's frame at 14 s (MPR with measurements) |
+
+The feature text follows `docs/store-listing-3d.md`. It names no price and doesn't say
+whether PRO is a separate app or an in-app unlock (still undecided). Ads link here with
+utm_ tags (utm_source=auntminnie&utm_medium=display&utm_campaign=pro-launch&utm_content=...),
+which GA4 reads by itself; the page also sends a `pro_notify_click` event for the
+"Email me when PRO is released" link. The calcium picture is NLST (CC BY 4.0): keep the
+credit at the foot of the page. On release, replace "Coming soon" with the store badges.

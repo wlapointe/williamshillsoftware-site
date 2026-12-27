@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W55339B94D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W55339B94D');
+</script>
+<script>
+  // Count visits through to the stores, and "tell me when PRO is out" emails:
+  // one event each, so GA4 needs no custom dimension (Reports > Engagement > Events).
+  // Visits from ads carry utm_ tags, which GA4 reads by itself.
+  (function () {
+    function click(e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var name = /(^|\.)apps\.apple\.com$/.test(a.hostname) ? 'mac_app_store_click'
+               : /(^|\.)apps\.microsoft\.com$/.test(a.hostname) ? 'microsoft_store_click'
+               : a.hasAttribute('data-pro-notify') ? 'pro_notify_click' : null;
+      if (name) gtag('event', name, { link_url: a.href, transport_type: 'beacon' });
+    }
+    document.addEventListener('click', click);
+    document.addEventListener('auxclick', click);
+  })();
+</script>
+<title>CardiacStudy PRO — CT in 3D for Cardiac Imaging Education, Coming Soon</title>
+<meta name="description" content="CardiacStudy PRO, coming soon for Mac and Windows: everything in CardiacStudy Player, plus CT in 3D for teaching. MPR in the main window, a step-by-step aortic root walkthrough, femoral and subclavian access routes, and Agatston calcium scoring. For education and training only.">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/cardiacstudy-player/icon.png">
+<style>
+  .soon { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+          color: #fff; background: #c0283f; border-radius: 999px; padding: 3px 12px; margin: 4px 0 18px; }
+  .notify { display: inline-block; font-weight: 600; color: #fff; background: var(--link); text-decoration: none;
+            border-radius: 999px; padding: 9px 20px; margin: 0 0 8px; }
+  .credits { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body class="wide">
+<header class="site">
+  <a class="brand" href="/">Williams Hill Software LLC</a>
+  <nav><a href="#features">Features</a><a href="#available-now">Available now</a><a href="#notify">Release news</a><a href="/cardiacstudy-player/">CardiacStudy Player</a></nav>
+</header>
+<main>
+  <div class="app-head">
+    <img src="/cardiacstudy-player/icon.png" alt="CardiacStudy icon">
+    <div>
+      <h1>CardiacStudy PRO</h1>
+      <p>CT in 3D for cardiac imaging education</p>
+    </div>
+  </div>
+  <span class="soon">Coming soon · Mac and Windows</span>
+
+  <p class="lede">Everything in CardiacStudy Player, plus CT in 3D: reformat a cardiac CT on any plane, walk through the aortic root and access route step by step as TAVR planning is taught, and score coronary calcium.</p>
+
+  <div class="previews">
+    <figure>
+      <video src="/cardiacstudy-pro/media/preview-mpr.mp4" poster="/cardiacstudy-pro/media/poster-mpr.jpg"
+             width="960" height="540" autoplay muted loop playsinline controls preload="metadata"
+             aria-label="App preview: MPR of a cardiac CT in the main window, with measurements on an oblique plane"></video>
+      <figcaption>MPR: axial, coronal and sagittal views of a cardiac CT, measured on any plane</figcaption>
+    </figure>
+  </div>
+
+  <div class="notice"><p>CardiacStudy PRO is in development and its features may change. Like CardiacStudy Player, it is for education and training only: it is not a medical device and must not be used for diagnosis, treatment or device selection.</p></div>
+
+  <h2 id="features">Features</h2>
+  <div class="tabs" role="tablist" aria-label="Features" hidden>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="f-mpr" id="t-mpr">MPR</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-root" id="t-root">Aortic root</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-access" id="t-access">Access route</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-calcium" id="t-calcium">Calcium score</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-quiz" id="t-quiz">Quiz Mode</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="f-summary" id="t-summary">Summary &amp; report</button>
+  </div>
+
+  <section class="page" id="f-mpr" role="tabpanel" aria-labelledby="t-mpr">
+    <img src="/cardiacstudy-pro/media/mpr.jpg" width="1440" height="900" loading="lazy"
+         alt="MPR in the main window: axial, coronal and sagittal views of a demonstration cardiac CT, with an aortic area and a mean HU circle measured on the axial view">
+    <div>
+      <h3>MPR</h3>
+      <ul>
+        <li>Axial, coronal and sagittal views of a CT or MR series in the main window (View ▸ MPR, ⌘M)</li>
+        <li>Rotate to oblique planes; thick-slab MIP or average</li>
+        <li>Measure on any plane: distance, area with perimeter and diameters, and mean HU in a circle</li>
+        <li>Measurements stay with the series and appear in the Measurement Summary</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-root" role="tabpanel" aria-labelledby="t-root">
+    <img src="/cardiacstudy-pro/media/aortic-root.jpg" width="1440" height="900" loading="lazy"
+         alt="The Aortic Root panel beside MPR, with the annulus traced from the three hinge points and the C-arm angle curve">
+    <div>
+      <h3>Aortic root, step by step</h3>
+      <ul>
+        <li>Hinge points, annulus, LVOT, sinus of Valsalva, sinotubular junction and ascending aorta</li>
+        <li>Coronary heights and the membranous septum</li>
+        <li>The coplanar and cusp-overlap C-arm angles, shown on the S-curve</li>
+        <li>Each step tells you what to mark next</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-access" role="tabpanel" aria-labelledby="t-access">
+    <img src="/cardiacstudy-pro/media/access-route.jpg" width="1440" height="900" loading="lazy"
+         alt="A subclavian and axillary access route on a demonstration neck CTA, with the vessel straightened">
+    <div>
+      <h3>Access route</h3>
+      <ul>
+        <li>Femoral or subclavian / axillary</li>
+        <li>The vessel shown straightened</li>
+        <li>Minimum lumen diameter, tortuosity and sheath-to-artery ratio</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-calcium" role="tabpanel" aria-labelledby="t-calcium">
+    <img src="/cardiacstudy-pro/media/calcium-score.jpg" width="1440" height="900" loading="lazy"
+         alt="Calcium Score panel over a low-dose chest CT, with coronary lesions labelled by vessel and an Agatston total">
+    <div>
+      <h3>Calcium score</h3>
+      <ul>
+        <li>Agatston score for the aortic valve and each coronary artery</li>
+        <li>Choose a vessel, then click a lesion to add it in 3D</li>
+        <li>CAC-DRS, CAD-RADS plaque burden and the MESA percentile</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <img src="/cardiacstudy-pro/media/quiz-ct.jpg" width="1440" height="900" loading="lazy"
+         alt="Quiz Mode's CT tab beside MPR, with findings filled in from the aortic root measurements">
+    <div>
+      <h3>Quiz Mode</h3>
+      <ul>
+        <li>A CT tab in Quiz Mode that takes your MPR measurements as findings</li>
+        <li>The study's report stays hidden until you reveal it, then compare it with your answers</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" id="f-summary" role="tabpanel" aria-labelledby="t-summary">
+    <img src="/cardiacstudy-pro/media/measurement-summary.jpg" width="1440" height="900" loading="lazy"
+         alt="The Measurement Summary over MPR, listing the calcium score and the aortic root results">
+    <div>
+      <h3>Summary &amp; report</h3>
+      <ul>
+        <li>Every result in one Measurement Summary, with Go to jump back to the plane it was measured on</li>
+        <li>Save a TAVR report as text, with a picture of each plane measured</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2 id="available-now">Available now: CardiacStudy Player</h2>
+  <p>CardiacStudy Player plays cath, echo, CT, MR and ECG studies from patient CDs, offline, with measurements and Quiz Mode for teaching. CT and MR series open slice by slice today. One purchase, no subscription. <a href="/cardiacstudy-player/">More about CardiacStudy Player</a></p>
+  <div class="badges">
+    <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6824492948?pt=129074948&amp;ct=williamshillsoftware-pro&amp;mt=8">
+      <picture>
+        <source srcset="/badges/mac-app-store-white.svg" media="(prefers-color-scheme: dark)">
+        <img src="/badges/mac-app-store-black.svg" alt="Download on the Mac App Store" width="156" height="40">
+      </picture>
+    </a>
+    <a class="store-badge" href="https://apps.microsoft.com/detail/9NCS1WJT41L2?cid=williamshillsoftware-pro">
+      <picture>
+        <source srcset="/badges/microsoft-store-light.svg" media="(prefers-color-scheme: dark)">
+        <img src="/badges/microsoft-store-dark.svg" alt="Get it from Microsoft" width="147" height="40">
+      </picture>
+    </a>
+  </div>
+
+  <h2 id="notify">Release news</h2>
+  <div class="contact">
+    <p>To hear when CardiacStudy PRO is released, send us an email. We'll use your address only for that.</p>
+    <p><a class="notify" data-pro-notify href="mailto:support@williamshillsoftware.com?subject=Tell%20me%20when%20CardiacStudy%20PRO%20is%20released">Email me when PRO is released</a></p>
+  </div>
+
+  <h2 id="credits">Image credits</h2>
+  <p class="credits">The pictures show demonstration studies, with no real patient. The calcium score picture uses a public low-dose chest CT: National Lung Screening Trial Research Team (2013). Data from the National Lung Screening Trial (NLST). The Cancer Imaging Archive, via NCI Imaging Data Commons. <a href="https://doi.org/10.7937/TCIA.HMQ8-J677">DOI 10.7937/TCIA.HMQ8-J677</a>. Licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the image was re-de-identified and a subset of its slices kept.</p>
+</main>
+<footer>© 2026 Williams Hill Software LLC · <a href="/cardiacstudy-player/privacy.html">Privacy policy</a></footer>
+<script>
+// Feature pages: one page at a time once JavaScript runs; without it every
+// page shows, stacked.
+(function () {
+  var tabs = document.querySelector('.tabs');
+  if (!tabs) return;
+  var buttons = tabs.querySelectorAll('.tab');
+  function show(btn) {
+    buttons.forEach(function (b) {
+      var on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.hidden = false;
+  show(buttons[0]);
+  tabs.addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab');
+    if (btn) show(btn);
+  });
+})();
+</script>
+</body>
+</html>
